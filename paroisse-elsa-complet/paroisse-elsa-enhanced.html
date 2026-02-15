@@ -1,0 +1,2456 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Paroisse ELSA - Unité Pastorale regroupant Eyguières, Lamanon, Sénas et Aureille. Horaires des messes, sacrements, vie paroissiale.">
+    <meta name="author" content="Valentin Hallez">
+    <title>Paroisse ELSA · Eyguières · Lamanon · Sénas · Aureille</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --noir-profond: #0d0d0d;
+            --noir: #1a1a1a;
+            --gris-anthracite: #2d2d2d;
+            --gris-pierre: #5a5a5a;
+            --gris-clair: #d4d4d4;
+            --blanc-lin: #faf9f7;
+            --blanc-pur: #ffffff;
+            --bronze: #6b5d4f;
+            --bronze-clair: #8a7a6a;
+            --or-pale: #c5b5a0;
+            --vert-esperance: #4a7c59;
+            --bleu-ciel: #5b8fa3;
+            --ombre-douce: rgba(13, 13, 13, 0.06);
+            --ombre-moyenne: rgba(13, 13, 13, 0.12);
+            --ombre-forte: rgba(13, 13, 13, 0.24);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--blanc-lin);
+            color: var(--noir);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            font-size: 16px;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Spectral', serif;
+            font-weight: 500;
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+        }
+
+        /* === HEADER FIXE === */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(250, 249, 247, 0.96);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            z-index: 1000;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-bottom: 1px solid transparent;
+        }
+
+        header.scrolled {
+            background: rgba(250, 249, 247, 0.98);
+            box-shadow: 0 1px 0 rgba(13, 13, 13, 0.04), 0 4px 20px rgba(13, 13, 13, 0.04);
+            border-bottom-color: rgba(13, 13, 13, 0.06);
+        }
+
+        .header-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 4rem;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 0;
+            border-bottom: 1px solid rgba(13, 13, 13, 0.06);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-family: 'Spectral', serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--noir);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+            transition: color 0.3s ease;
+        }
+
+        .logo:hover {
+            color: var(--bronze);
+        }
+
+        .logo-subtitle {
+            font-size: 0.8125rem;
+            color: var(--gris-pierre);
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .header-contact {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .header-contact-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .header-contact-label {
+            font-size: 0.6875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gris-pierre);
+            font-weight: 600;
+        }
+
+        .header-contact-value {
+            font-size: 0.9375rem;
+            color: var(--noir);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .header-contact-value:hover {
+            color: var(--bronze);
+        }
+
+        nav {
+            padding: 0;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 0;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav li {
+            position: relative;
+        }
+
+        nav a {
+            display: block;
+            padding: 1.5rem 1.5rem;
+            color: var(--noir);
+            text-decoration: none;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 1.5rem;
+            right: 1.5rem;
+            height: 2px;
+            background: var(--bronze);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        nav a:hover {
+            color: var(--bronze);
+        }
+
+        nav a:hover::before {
+            transform: scaleX(1);
+        }
+
+        /* === HERO CINÉMATOGRAPHIQUE === */
+        .hero {
+            margin-top: 140px;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(165deg, #1a1410 0%, #2d2520 50%, #3d342a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 30% 40%, rgba(107, 93, 79, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 60%, rgba(197, 181, 160, 0.05) 0%, transparent 60%),
+                linear-gradient(180deg, transparent 0%, rgba(13, 13, 13, 0.3) 100%);
+            animation: heroGlow 20s ease-in-out infinite;
+        }
+
+        @keyframes heroGlow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.85; }
+        }
+
+        .hero-noise {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+            opacity: 0.4;
+        }
+
+        .hero-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero-eyebrow {
+            display: inline-block;
+            font-size: 0.8125rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--or-pale);
+            margin-bottom: 2rem;
+            font-weight: 600;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.3s forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(3.5rem, 8vw, 7rem);
+            color: var(--blanc-lin);
+            margin-bottom: 2rem;
+            font-weight: 400;
+            letter-spacing: -0.03em;
+            line-height: 1.05;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.5s forwards;
+        }
+
+        .hero-description {
+            font-size: clamp(1.125rem, 2vw, 1.375rem);
+            color: rgba(250, 249, 247, 0.75);
+            max-width: 700px;
+            line-height: 1.7;
+            font-weight: 300;
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.7s forwards;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1.5rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.9s forwards;
+        }
+
+        /* === BOUTONS === */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1.125rem 2.5rem;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--blanc-pur);
+            color: var(--noir);
+            border-color: var(--blanc-pur);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--blanc-pur);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(250, 249, 247, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--blanc-lin);
+            border-color: rgba(250, 249, 247, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(250, 249, 247, 0.1);
+            border-color: var(--blanc-lin);
+            transform: translateY(-2px);
+        }
+
+        /* === SECTIONS === */
+        section {
+            padding: 8rem 0;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 4rem;
+        }
+
+        .section-header {
+            max-width: 800px;
+            margin-bottom: 5rem;
+        }
+
+        .section-header.centered {
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+        }
+
+        .section-eyebrow {
+            display: inline-block;
+            font-size: 0.8125rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--bronze);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .section-title {
+            font-size: clamp(2.75rem, 5vw, 4.5rem);
+            color: var(--noir);
+            margin-bottom: 1.75rem;
+            font-weight: 500;
+            line-height: 1.1;
+        }
+
+        .section-description {
+            font-size: 1.1875rem;
+            color: var(--gris-pierre);
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* === IMAGE FEATURE SECTION === */
+        .image-feature-section {
+            background: var(--blanc-pur);
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .image-feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 600px;
+        }
+
+        .image-feature-content {
+            padding: 6rem 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .image-feature-image {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-feature-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .image-feature-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .image-feature-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(107, 93, 79, 0.1) 0%, transparent 60%);
+        }
+
+        /* === CHURCH SHOWCASE === */
+        .church-showcase {
+            background: var(--noir-profond);
+            padding: 8rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .church-showcase::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at top right, rgba(107, 93, 79, 0.08) 0%, transparent 60%);
+        }
+
+        .church-showcase-content {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .church-image-container {
+            position: relative;
+            border: 1px solid rgba(250, 249, 247, 0.1);
+            overflow: hidden;
+        }
+
+        .church-image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .church-image-container:hover img {
+            transform: scale(1.03);
+        }
+
+        .church-info {
+            color: var(--blanc-lin);
+        }
+
+        .church-info h2 {
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            color: var(--blanc-lin);
+            margin-bottom: 1.5rem;
+        }
+
+        .church-info h3 {
+            font-size: 1.5rem;
+            color: var(--or-pale);
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .church-info p {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: rgba(250, 249, 247, 0.8);
+            margin-bottom: 1.5rem;
+        }
+
+        .church-details {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(250, 249, 247, 0.1);
+        }
+
+        .church-detail-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .church-detail-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--or-pale);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .church-detail-value {
+            font-size: 1.125rem;
+            color: var(--blanc-lin);
+        }
+
+        /* === TEAM SECTION === */
+        .team-section {
+            background: var(--blanc-lin);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .team-card {
+            background: var(--blanc-pur);
+            border: 1px solid rgba(13, 13, 13, 0.08);
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 48px var(--ombre-moyenne);
+        }
+
+        .team-photo {
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            background: var(--gris-clair);
+            position: relative;
+        }
+
+        .team-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            transition: transform 0.6s ease;
+        }
+
+        .team-card:hover .team-photo img {
+            transform: scale(1.05);
+        }
+
+        .team-info {
+            padding: 2.5rem;
+        }
+
+        .team-role {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--bronze);
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        .team-name {
+            font-size: 2rem;
+            color: var(--noir);
+            margin-bottom: 1rem;
+            font-family: 'Spectral', serif;
+        }
+
+        .team-description {
+            color: var(--gris-pierre);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .team-contact {
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(13, 13, 13, 0.08);
+        }
+
+        .team-contact a {
+            color: var(--bronze);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .team-contact a:hover {
+            color: var(--noir);
+        }
+
+        /* === LECTURES QUOTIDIENNES === */
+        .lectures-section {
+            background: linear-gradient(135deg, var(--vert-esperance) 0%, #3a6349 100%);
+            padding: 6rem 0;
+            color: white;
+        }
+
+        .lectures-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .lecture-day {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 2rem 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .lecture-day:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .lecture-day-name {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+            font-weight: 700;
+        }
+
+        .lecture-day.today {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .lecture-day.today .lecture-day-name {
+            color: #ffd700;
+        }
+
+        .lecture-reference {
+            font-size: 0.9375rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .lecture-type {
+            font-size: 0.8125rem;
+            opacity: 0.7;
+            font-style: italic;
+        }
+
+        /* === RÉCITS BIBLIQUES === */
+        .recits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .recit-card {
+            background: var(--blanc-pur);
+            border: 1px solid rgba(13, 13, 13, 0.08);
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .recit-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 48px var(--ombre-moyenne);
+        }
+
+        .recit-header {
+            background: linear-gradient(135deg, var(--bleu-ciel) 0%, #4a7286 100%);
+            padding: 2.5rem;
+            color: white;
+        }
+
+        .recit-reference {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+            font-weight: 600;
+        }
+
+        .recit-card h3 {
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .recit-body {
+            padding: 2.5rem;
+        }
+
+        .recit-verse {
+            font-family: 'Spectral', serif;
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: var(--gris-anthracite);
+            font-style: italic;
+            margin-bottom: 2rem;
+            padding-left: 1.5rem;
+            border-left: 3px solid var(--bleu-ciel);
+        }
+
+        .recit-commentary {
+            color: var(--gris-pierre);
+            line-height: 1.8;
+        }
+
+        /* === CHAPELET === */
+        .chapelet-section {
+            background: var(--blanc-pur);
+        }
+
+        .chapelet-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 4rem;
+        }
+
+        .chapelet-guide {
+            background: var(--blanc-lin);
+            padding: 3rem;
+            border-left: 4px solid var(--bronze);
+        }
+
+        .chapelet-guide h3 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--noir);
+        }
+
+        .chapelet-step {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(13, 13, 13, 0.08);
+        }
+
+        .chapelet-step:last-child {
+            border-bottom: none;
+        }
+
+        .chapelet-step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: var(--bronze);
+            color: white;
+            border-radius: 50%;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .chapelet-step h4 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: var(--noir);
+        }
+
+        .chapelet-step p {
+            color: var(--gris-anthracite);
+            line-height: 1.7;
+        }
+
+        .mysteres-list {
+            background: var(--blanc-pur);
+            padding: 3rem;
+            border: 1px solid rgba(13, 13, 13, 0.08);
+        }
+
+        .mysteres-list h3 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--noir);
+        }
+
+        .mystere-type {
+            margin-bottom: 2.5rem;
+        }
+
+        .mystere-type h4 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--bronze);
+            font-weight: 600;
+        }
+
+        .mystere-type ol {
+            margin-left: 1.5rem;
+        }
+
+        .mystere-type li {
+            margin-bottom: 0.75rem;
+            color: var(--gris-anthracite);
+            line-height: 1.7;
+        }
+
+        /* === GRILLE MESSES === */
+        .messes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .messe-card {
+            background: var(--blanc-pur);
+            border: 1px solid rgba(13, 13, 13, 0.08);
+            padding: 3rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .messe-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: var(--bronze);
+            transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .messe-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 48px var(--ombre-moyenne);
+            border-color: rgba(13, 13, 13, 0.12);
+        }
+
+        .messe-card:hover::before {
+            height: 100%;
+        }
+
+        .messe-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(13, 13, 13, 0.08);
+        }
+
+        .messe-village {
+            flex: 1;
+        }
+
+        .messe-village h3 {
+            font-size: 2.25rem;
+            color: var(--noir);
+            margin-bottom: 0.5rem;
+        }
+
+        .messe-church {
+            font-size: 0.9375rem;
+            color: var(--gris-pierre);
+            font-weight: 500;
+        }
+
+        .messe-icon {
+            font-size: 3rem;
+            opacity: 0.1;
+            line-height: 1;
+        }
+
+        .messe-times {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .messe-time-item {
+            display: grid;
+            grid-template-columns: 100px 1fr auto;
+            gap: 1.5rem;
+            align-items: baseline;
+        }
+
+        .messe-day {
+            font-weight: 600;
+            color: var(--noir);
+            font-size: 0.9375rem;
+        }
+
+        .messe-hour {
+            color: var(--bronze);
+            font-weight: 700;
+            font-size: 1.375rem;
+            font-family: 'Spectral', serif;
+        }
+
+        .messe-note {
+            color: var(--gris-pierre);
+            font-size: 0.875rem;
+            font-style: italic;
+        }
+
+        /* === SEMAINE === */
+        .week-section {
+            background: var(--noir-profond);
+            padding: 5rem;
+            margin-top: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .week-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at top left, rgba(107, 93, 79, 0.1) 0%, transparent 50%);
+        }
+
+        .week-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .week-section h3 {
+            font-size: 2.5rem;
+            color: var(--blanc-lin);
+            margin-bottom: 1rem;
+        }
+
+        .week-subtitle {
+            color: rgba(250, 249, 247, 0.6);
+            margin-bottom: 3rem;
+            font-size: 1.0625rem;
+        }
+
+        .week-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .week-day {
+            padding: 2rem;
+            background: rgba(250, 249, 247, 0.03);
+            border: 1px solid rgba(250, 249, 247, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .week-day:hover {
+            background: rgba(250, 249, 247, 0.06);
+            border-color: rgba(250, 249, 247, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .week-day-name {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--or-pale);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .week-location {
+            color: var(--blanc-lin);
+            font-size: 1.125rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .week-time {
+            color: rgba(250, 249, 247, 0.6);
+            font-size: 0.9375rem;
+        }
+
+        /* === SACREMENTS === */
+        .sacrements-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .sacrement-card {
+            background: var(--blanc-pur);
+            border: 1px solid rgba(13, 13, 13, 0.08);
+            padding: 3rem;
+            transition: all 0.4s ease;
+        }
+
+        .sacrement-card:hover {
+            box-shadow: 0 12px 48px var(--ombre-douce);
+            transform: translateY(-4px);
+        }
+
+        .sacrement-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--bronze) 0%, var(--bronze-clair) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .sacrement-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--noir);
+        }
+
+        .sacrement-intro {
+            font-size: 1rem;
+            color: var(--gris-pierre);
+            line-height: 1.75;
+            margin-bottom: 2rem;
+            font-style: italic;
+            padding-left: 1.5rem;
+            border-left: 3px solid var(--or-pale);
+        }
+
+        .sacrement-details {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .sacrement-detail h4 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--noir);
+            font-weight: 600;
+        }
+
+        .sacrement-detail p {
+            color: var(--gris-anthracite);
+            line-height: 1.7;
+            margin-bottom: 0.75rem;
+        }
+
+        .sacrement-detail strong {
+            color: var(--noir);
+            font-weight: 600;
+        }
+
+        .sacrement-contact {
+            background: rgba(107, 93, 79, 0.04);
+            padding: 1.25rem;
+            margin-top: 1rem;
+            font-size: 0.9375rem;
+        }
+
+        /* === QUOTE SECTION === */
+        .quote-section {
+            background: var(--noir-profond);
+            padding: 8rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-section::before {
+            content: '"';
+            position: absolute;
+            top: -6rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 35rem;
+            font-family: 'Spectral', serif;
+            color: rgba(250, 249, 247, 0.015);
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .quote-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .quote-content blockquote {
+            font-family: 'Spectral', serif;
+            font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+            color: var(--blanc-lin);
+            line-height: 1.5;
+            font-weight: 300;
+            font-style: italic;
+            margin-bottom: 2.5rem;
+        }
+
+        .quote-content cite {
+            color: var(--or-pale);
+            font-size: 1.125rem;
+            font-style: normal;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+        }
+
+        /* === ANNONCES === */
+        .annonces-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .annonce {
+            background: var(--blanc-pur);
+            border: 1px solid rgba(13, 13, 13, 0.08);
+            padding: 3.5rem;
+            position: relative;
+            transition: all 0.4s ease;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .annonce:hover {
+            box-shadow: 0 8px 32px var(--ombre-douce);
+            border-color: var(--bronze);
+        }
+
+        .annonce-content-wrapper {
+            flex: 1;
+        }
+
+        .annonce h3 {
+            font-size: 2rem;
+            margin-bottom: 1.25rem;
+            color: var(--noir);
+        }
+
+        .annonce-text {
+            color: var(--gris-anthracite);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .annonce-schedule {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            background: rgba(107, 93, 79, 0.03);
+            padding: 1.5rem;
+        }
+
+        .annonce-schedule-item {
+            display: flex;
+            gap: 1rem;
+            align-items: baseline;
+        }
+
+        .annonce-schedule-item strong {
+            color: var(--bronze);
+            font-weight: 700;
+            min-width: 80px;
+        }
+
+        .annonce-date-badge {
+            background: linear-gradient(135deg, var(--bronze) 0%, var(--bronze-clair) 100%);
+            color: white;
+            padding: 1.25rem 2rem;
+            font-size: 0.875rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-align: center;
+            min-width: 200px;
+            height: fit-content;
+        }
+
+        /* === SOLIDARITÉ === */
+        .solidarite-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .solidarite-card {
+            background: var(--blanc-pur);
+            border: 1px solid rgba(13, 13, 13, 0.08);
+            padding: 3rem;
+        }
+
+        .solidarite-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--noir);
+        }
+
+        .solidarite-card p {
+            color: var(--gris-anthracite);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .solidarite-info {
+            background: rgba(107, 93, 79, 0.04);
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .solidarite-info h4 {
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+            color: var(--noir);
+        }
+
+        /* === CONTACT === */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .contact-card {
+            background: var(--blanc-pur);
+            border: 1px solid rgba(13, 13, 13, 0.08);
+            padding: 3rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            box-shadow: 0 8px 32px var(--ombre-douce);
+        }
+
+        .contact-card h3 {
+            font-size: 1.875rem;
+            margin-bottom: 2rem;
+            color: var(--noir);
+        }
+
+        .contact-item {
+            margin-bottom: 2rem;
+        }
+
+        .contact-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--gris-pierre);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .contact-value {
+            color: var(--noir);
+            font-size: 1.0625rem;
+            line-height: 1.6;
+        }
+
+        .contact-value a {
+            color: var(--bronze);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .contact-value a:hover {
+            color: var(--noir);
+        }
+
+        /* === FOOTER === */
+        footer {
+            background: var(--noir-profond);
+            color: rgba(250, 249, 247, 0.7);
+            padding: 6rem 0 3rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-about h4 {
+            font-family: 'Spectral', serif;
+            font-size: 1.5rem;
+            color: var(--blanc-lin);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .footer-about p {
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section h5 {
+            color: var(--blanc-lin);
+            font-size: 1.125rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.875rem;
+        }
+
+        .footer-section a {
+            color: rgba(250, 249, 247, 0.7);
+            text-decoration: none;
+            transition: color 0.2s ease;
+            font-size: 0.9375rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--or-pale);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(250, 249, 247, 0.1);
+            padding-top: 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.875rem;
+        }
+
+        .footer-credits {
+            color: rgba(250, 249, 247, 0.5);
+        }
+
+        .footer-credits a {
+            color: var(--or-pale);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer-credits a:hover {
+            color: var(--blanc-lin);
+        }
+
+        .footer-legal a {
+            color: rgba(250, 249, 247, 0.7);
+            text-decoration: none;
+            margin-left: 2rem;
+        }
+
+        .footer-legal a:hover {
+            color: var(--or-pale);
+        }
+
+        /* === CTA SECTION === */
+        .cta-section {
+            background: linear-gradient(135deg, var(--bronze) 0%, var(--bronze-clair) 100%);
+            padding: 6rem 0;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-section h2 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .cta-section p {
+            font-size: 1.25rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-actions {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--bronze);
+            border-color: white;
+        }
+
+        .btn-white:hover {
+            background: transparent;
+            color: white;
+        }
+
+        .btn-outline-white {
+            background: transparent;
+            color: white;
+            border-color: white;
+        }
+
+        .btn-outline-white:hover {
+            background: white;
+            color: var(--bronze);
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 1400px) {
+            .container {
+                padding: 0 3rem;
+            }
+            
+            .header-container {
+                padding: 0 3rem;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .messes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sacrements-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .week-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .lectures-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .chapelet-grid, 
+            .image-feature-grid,
+            .church-showcase-content {
+                grid-template-columns: 1fr;
+            }
+
+            .recits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .church-showcase-content {
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .header-container {
+                padding: 0 2rem;
+            }
+
+            .container {
+                padding: 0 2rem;
+            }
+
+            .hero-container {
+                padding: 0 2rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                gap: 0;
+            }
+
+            nav a {
+                padding: 1rem 1rem;
+                font-size: 0.875rem;
+            }
+
+            nav a::before {
+                left: 1rem;
+                right: 1rem;
+            }
+
+            .header-contact {
+                display: none;
+            }
+
+            .sacrements-grid,
+            .contact-grid,
+            .solidarite-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .week-grid,
+            .lectures-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .annonce {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 5rem 0;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: clamp(2rem, 5vw, 3rem);
+            }
+            
+            .team-photo {
+                height: 450px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero {
+                margin-top: 120px;
+                min-height: 70vh;
+                padding: 3rem 0;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+                padding: 1rem 2rem;
+            }
+
+            .messe-time-item {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+            
+            .header-container,
+            .container,
+            .hero-container {
+                padding: 0 1.5rem;
+            }
+            
+            nav a {
+                padding: 0.875rem 0.875rem;
+                font-size: 0.8125rem;
+            }
+            
+            .week-grid,
+            .lectures-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .messe-card,
+            .sacrement-card,
+            .recit-card,
+            .team-card {
+                padding: 2rem;
+            }
+            
+            .team-photo {
+                height: 400px;
+            }
+            
+            section {
+                padding: 4rem 0;
+            }
+            
+            .section-header {
+                margin-bottom: 3rem;
+            }
+            
+            .week-section {
+                padding: 3rem 2rem;
+                margin-top: 3rem;
+            }
+            
+            .church-showcase {
+                padding: 5rem 0;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+            
+            .footer-legal a {
+                margin-left: 0;
+                margin-right: 1rem;
+            }
+            
+            .cta-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .image-feature-content {
+                padding: 4rem 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .messe-village h3,
+            .sacrement-card h3,
+            .recit-card h3 {
+                font-size: 1.75rem;
+            }
+            
+            .team-name {
+                font-size: 1.5rem;
+            }
+            
+            .team-photo {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <div class="header-container">
+            <div class="header-top">
+                <div class="logo-container">
+                    <a href="#accueil" class="logo">Paroisse ELSA</a>
+                    <div class="logo-subtitle">Unité Pastorale</div>
+                </div>
+                <div class="header-contact">
+                    <div class="header-contact-item">
+                        <div class="header-contact-label">Secrétariat</div>
+                        <a href="tel:0490595061" class="header-contact-value">04 90 59 50 61</a>
+                    </div>
+                    <div class="header-contact-item">
+                        <div class="header-contact-label">Email</div>
+                        <a href="mailto:paroisse.elsa@free.fr" class="header-contact-value">paroisse.elsa@free.fr</a>
+                    </div>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#messes">Horaires</a></li>
+                    <li><a href="#lectures">Lectures</a></li>
+                    <li><a href="#chapelet">Chapelet</a></li>
+                    <li><a href="#recits">Récits</a></li>
+                    <li><a href="#sacrements">Sacrements</a></li>
+                    <li><a href="#equipe">Équipe</a></li>
+                    <li><a href="#annonces">Annonces</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="accueil">
+        <div class="hero-noise"></div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <span class="hero-eyebrow">Communauté Catholique de Provence</span>
+                <h1>Paroisse ELSA</h1>
+                <p class="hero-description">Unité Pastorale regroupant les villages d'Eyguières, Lamanon, Sénas et Aureille. Une communauté de foi vivante, enracinée dans la tradition catholique et ouverte à tous.</p>
+                <div class="hero-actions">
+                    <a href="#messes" class="btn btn-primary">Horaires des Messes</a>
+                    <a href="#contact" class="btn btn-secondary">Nous contacter</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOUVELLE SECTION: Christ en Mosaïque -->
+    <section class="image-feature-section">
+        <div class="image-feature-grid">
+            <div class="image-feature-image">
+                <img src="christ-mosaique.webp" alt="Mosaïque du Christ">
+                <div class="image-feature-overlay"></div>
+            </div>
+            <div class="image-feature-content">
+                <span class="section-eyebrow">Foi & Tradition</span>
+                <h2 class="section-title">Le Christ au Cœur de Notre Foi</h2>
+                <p class="section-description">Jésus-Christ est le fondement de notre foi catholique. À travers les siècles, l'art sacré a témoigné de sa présence divine parmi nous. Cette magnifique mosaïque rappelle la beauté et la profondeur de notre héritage chrétien.</p>
+                <p class="section-description">Dans notre Unité Pastorale, nous cherchons à vivre pleinement l'Évangile et à transmettre la foi aux générations futures, en restant fidèles à la tradition de l'Église.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOUVELLE SECTION: Église d'Eyguières -->
+    <section class="church-showcase">
+        <div class="container">
+            <div class="church-showcase-content">
+                <div class="church-image-container">
+                    <img src="eglise-eyguieres.jpg" alt="Église Notre-Dame des Grâces d'Eyguières">
+                </div>
+                <div class="church-info">
+                    <h2>Église Notre-Dame des Grâces</h2>
+                    <h3>Eyguières, Provence</h3>
+                    <p>Au cœur du village d'Eyguières se dresse l'église Notre-Dame des Grâces, édifice emblématique de notre patrimoine religieux provençal. Son clocher majestueux domine le paysage et guide les fidèles vers ce lieu de prière et de rassemblement.</p>
+                    <p>Depuis des siècles, cette église accueille les moments les plus importants de la vie paroissiale : baptêmes, mariages, funérailles, et bien sûr la célébration dominicale de l'Eucharistie.</p>
+                    
+                    <div class="church-details">
+                        <div class="church-detail-item">
+                            <div class="church-detail-label">Horaires des messes</div>
+                            <div class="church-detail-value">Dimanche 11h00 · Mardi 18h00</div>
+                        </div>
+                        <div class="church-detail-item">
+                            <div class="church-detail-label">Chapelet</div>
+                            <div class="church-detail-value">Mardi à 17h30</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="messes">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-eyebrow">Célébrations</span>
+                <h2 class="section-title">Horaires des Messes</h2>
+                <p class="section-description">L'Eucharistie, source et sommet de toute vie chrétienne. Rejoignez-nous pour célébrer la présence réelle du Christ dans nos quatre églises de l'Unité Pastorale.</p>
+            </div>
+
+            <div class="messes-grid">
+                <div class="messe-card">
+                    <div class="messe-header">
+                        <div class="messe-village">
+                            <h3>Eyguières</h3>
+                            <p class="messe-church">Église Notre-Dame des Grâces</p>
+                        </div>
+                        <div class="messe-icon">✟</div>
+                    </div>
+                    <div class="messe-times">
+                        <div class="messe-time-item">
+                            <span class="messe-day">Dimanche</span>
+                            <span class="messe-hour">11h00</span>
+                        </div>
+                        <div class="messe-time-item">
+                            <span class="messe-day">Mardi</span>
+                            <span class="messe-hour">18h00</span>
+                            <span class="messe-note">Chapelet à 17h30</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="messe-card">
+                    <div class="messe-header">
+                        <div class="messe-village">
+                            <h3>Sénas</h3>
+                            <p class="messe-church">Église Saint-Amand</p>
+                        </div>
+                        <div class="messe-icon">✟</div>
+                    </div>
+                    <div class="messe-times">
+                        <div class="messe-time-item">
+                            <span class="messe-day">Dimanche</span>
+                            <span class="messe-hour">9h30</span>
+                        </div>
+                        <div class="messe-time-item">
+                            <span class="messe-day">Vendredi</span>
+                            <span class="messe-hour">18h00</span>
+                            <span class="messe-note">Chapelet à 17h30</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="messe-card">
+                    <div class="messe-header">
+                        <div class="messe-village">
+                            <h3>Lamanon</h3>
+                            <p class="messe-church">Église Notre-Dame</p>
+                        </div>
+                        <div class="messe-icon">✟</div>
+                    </div>
+                    <div class="messe-times">
+                        <div class="messe-time-item">
+                            <span class="messe-day">Samedi</span>
+                            <span class="messe-hour">18h00</span>
+                            <span class="messe-note">Un samedi sur deux</span>
+                        </div>
+                        <div class="messe-time-item">
+                            <span class="messe-day">Jeudi</span>
+                            <span class="messe-hour">18h00</span>
+                            <span class="messe-note">Chapelet à 17h30</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="messe-card">
+                    <div class="messe-header">
+                        <div class="messe-village">
+                            <h3>Aureille</h3>
+                            <p class="messe-church">Église du Village</p>
+                        </div>
+                        <div class="messe-icon">✟</div>
+                    </div>
+                    <div class="messe-times">
+                        <div class="messe-time-item">
+                            <span class="messe-day">Samedi</span>
+                            <span class="messe-hour">18h00</span>
+                            <span class="messe-note">Un samedi sur deux</span>
+                        </div>
+                        <div class="messe-time-item">
+                            <span class="messe-day">Mercredi</span>
+                            <span class="messe-hour">18h00</span>
+                            <span class="messe-note">Chapelet à 17h30</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="week-section">
+                <div class="week-content">
+                    <h3>Messes en Semaine</h3>
+                    <p class="week-subtitle">Célébrations quotidiennes précédées du chapelet à 17h30</p>
+                    <div class="week-grid">
+                        <div class="week-day">
+                            <div class="week-day-name">Mardi</div>
+                            <div class="week-location">Eyguières</div>
+                            <div class="week-time">18h00</div>
+                        </div>
+                        <div class="week-day">
+                            <div class="week-day-name">Mercredi</div>
+                            <div class="week-location">Aureille</div>
+                            <div class="week-time">18h00</div>
+                        </div>
+                        <div class="week-day">
+                            <div class="week-day-name">Jeudi</div>
+                            <div class="week-location">Lamanon</div>
+                            <div class="week-time">18h00</div>
+                        </div>
+                        <div class="week-day">
+                            <div class="week-day-name">Vendredi</div>
+                            <div class="week-location">Sénas</div>
+                            <div class="week-time">18h00</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="lectures-section" id="lectures">
+        <div class="container">
+            <div class="section-header centered">
+                <span class="section-eyebrow" style="color: rgba(255,255,255,0.8);">Liturgie de la Parole</span>
+                <h2 class="section-title" style="color: white;">Lectures Quotidiennes</h2>
+                <p class="section-description" style="color: rgba(255,255,255,0.85);">Les lectures bibliques de chaque jour de la semaine pour préparer votre cœur à la célébration eucharistique.</p>
+            </div>
+
+            <div class="lectures-grid">
+                <div class="lecture-day today">
+                    <div class="lecture-day-name">Lundi</div>
+                    <div class="lecture-reference">Genèse 1, 1-19</div>
+                    <div class="lecture-type">1ère lecture</div>
+                    <div class="lecture-reference">Marc 6, 53-56</div>
+                    <div class="lecture-type">Évangile</div>
+                </div>
+                <div class="lecture-day">
+                    <div class="lecture-day-name">Mardi</div>
+                    <div class="lecture-reference">Genèse 1, 20 – 2, 4a</div>
+                    <div class="lecture-type">1ère lecture</div>
+                    <div class="lecture-reference">Marc 7, 1-13</div>
+                    <div class="lecture-type">Évangile</div>
+                </div>
+                <div class="lecture-day">
+                    <div class="lecture-day-name">Mercredi</div>
+                    <div class="lecture-reference">Genèse 2, 4b-9.15-17</div>
+                    <div class="lecture-type">1ère lecture</div>
+                    <div class="lecture-reference">Marc 7, 14-23</div>
+                    <div class="lecture-type">Évangile</div>
+                </div>
+                <div class="lecture-day">
+                    <div class="lecture-day-name">Jeudi</div>
+                    <div class="lecture-reference">Genèse 2, 18-25</div>
+                    <div class="lecture-type">1ère lecture</div>
+                    <div class="lecture-reference">Marc 7, 24-30</div>
+                    <div class="lecture-type">Évangile</div>
+                </div>
+                <div class="lecture-day">
+                    <div class="lecture-day-name">Vendredi</div>
+                    <div class="lecture-reference">Genèse 3, 1-8</div>
+                    <div class="lecture-type">1ère lecture</div>
+                    <div class="lecture-reference">Marc 7, 31-37</div>
+                    <div class="lecture-type">Évangile</div>
+                </div>
+                <div class="lecture-day">
+                    <div class="lecture-day-name">Samedi</div>
+                    <div class="lecture-reference">Genèse 3, 9-24</div>
+                    <div class="lecture-type">1ère lecture</div>
+                    <div class="lecture-reference">Marc 8, 1-10</div>
+                    <div class="lecture-type">Évangile</div>
+                </div>
+                <div class="lecture-day">
+                    <div class="lecture-day-name">Dimanche</div>
+                    <div class="lecture-reference">Isaïe 43, 18-25</div>
+                    <div class="lecture-type">1ère lecture</div>
+                    <div class="lecture-reference">Marc 2, 1-12</div>
+                    <div class="lecture-type">Évangile</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="chapelet" class="chapelet-section">
+        <div class="container">
+            <div class="section-header centered">
+                <span class="section-eyebrow">Prière Mariale</span>
+                <h2 class="section-title">Comment Prier le Chapelet</h2>
+                <p class="section-description">Le chapelet est une prière méditative qui nous unit à Marie et nous plonge dans les mystères de la vie du Christ. Découvrez comment prier cette dévotion millénaire.</p>
+            </div>
+
+            <div class="chapelet-grid">
+                <div class="chapelet-guide">
+                    <h3>Guide de Prière</h3>
+                    
+                    <div class="chapelet-step">
+                        <div class="chapelet-step-number">1</div>
+                        <h4>Le Signe de la Croix</h4>
+                        <p>Commencez par faire le signe de la croix en tenant le crucifix et récitez le Credo (Je crois en Dieu).</p>
+                    </div>
+
+                    <div class="chapelet-step">
+                        <div class="chapelet-step-number">2</div>
+                        <h4>Notre Père</h4>
+                        <p>Sur le premier gros grain, récitez un Notre Père.</p>
+                    </div>
+
+                    <div class="chapelet-step">
+                        <div class="chapelet-step-number">3</div>
+                        <h4>Trois Je vous salue Marie</h4>
+                        <p>Sur les trois petits grains suivants, récitez trois Je vous salue Marie pour demander les vertus de foi, d'espérance et de charité.</p>
+                    </div>
+
+                    <div class="chapelet-step">
+                        <div class="chapelet-step-number">4</div>
+                        <h4>Gloire au Père</h4>
+                        <p>Récitez le Gloire au Père.</p>
+                    </div>
+
+                    <div class="chapelet-step">
+                        <div class="chapelet-step-number">5</div>
+                        <h4>Les Cinq Dizaines</h4>
+                        <p>Annoncez le premier mystère, récitez un Notre Père, dix Je vous salue Marie en méditant le mystère, puis terminez par un Gloire au Père. Répétez pour les cinq mystères.</p>
+                    </div>
+
+                    <div class="chapelet-step">
+                        <div class="chapelet-step-number">6</div>
+                        <h4>Salve Regina</h4>
+                        <p>Concluez par le Salve Regina (Je vous salue, Reine) et le signe de la croix.</p>
+                    </div>
+                </div>
+
+                <div class="mysteres-list">
+                    <h3>Les Mystères du Rosaire</h3>
+                    
+                    <div class="mystere-type">
+                        <h4>Mystères Joyeux (Lundi & Samedi)</h4>
+                        <ol>
+                            <li>L'Annonciation</li>
+                            <li>La Visitation</li>
+                            <li>La Nativité</li>
+                            <li>La Présentation de Jésus au Temple</li>
+                            <li>Le Recouvrement de Jésus au Temple</li>
+                        </ol>
+                    </div>
+
+                    <div class="mystere-type">
+                        <h4>Mystères Lumineux (Jeudi)</h4>
+                        <ol>
+                            <li>Le Baptême de Jésus</li>
+                            <li>Les Noces de Cana</li>
+                            <li>L'Annonce du Royaume</li>
+                            <li>La Transfiguration</li>
+                            <li>L'Institution de l'Eucharistie</li>
+                        </ol>
+                    </div>
+
+                    <div class="mystere-type">
+                        <h4>Mystères Douloureux (Mardi & Vendredi)</h4>
+                        <ol>
+                            <li>L'Agonie de Jésus</li>
+                            <li>La Flagellation</li>
+                            <li>Le Couronnement d'épines</li>
+                            <li>Le Portement de Croix</li>
+                            <li>La Crucifixion</li>
+                        </ol>
+                    </div>
+
+                    <div class="mystere-type">
+                        <h4>Mystères Glorieux (Mercredi & Dimanche)</h4>
+                        <ol>
+                            <li>La Résurrection</li>
+                            <li>L'Ascension</li>
+                            <li>La Pentecôte</li>
+                            <li>L'Assomption de Marie</li>
+                            <li>Le Couronnement de Marie</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="quote-section">
+        <div class="container">
+            <div class="quote-content">
+                <blockquote>Le sacrement de l'Eucharistie est source et sommet de toute vie chrétienne. Dans ce rassemblement autour de l'autel nous sommes les membres du Corps du Christ.</blockquote>
+                <cite>— Catéchisme de l'Église Catholique</cite>
+            </div>
+        </div>
+    </div>
+
+    <section id="recits">
+        <div class="container">
+            <div class="section-header centered">
+                <span class="section-eyebrow">Parole de Dieu</span>
+                <h2 class="section-title">Récits Bibliques Joyeux</h2>
+                <p class="section-description">Découvrez ou redécouvrez les plus beaux récits de joie et d'espérance de la Bible, témoignages de l'amour infini de Dieu pour l'humanité.</p>
+            </div>
+
+            <div class="recits-grid">
+                <div class="recit-card">
+                    <div class="recit-header">
+                        <div class="recit-reference">Luc 1, 26-38</div>
+                        <h3>L'Annonciation</h3>
+                    </div>
+                    <div class="recit-body">
+                        <div class="recit-verse">"Réjouis-toi, comblée de grâce, le Seigneur est avec toi. [...] L'Esprit Saint viendra sur toi, et la puissance du Très-Haut te prendra sous son ombre ; c'est pourquoi celui qui va naître sera saint, il sera appelé Fils de Dieu."</div>
+                        <div class="recit-commentary">Le moment sublime où Marie, humble servante, devient la Mère de Dieu. Son "oui" joyeux bouleverse l'histoire de l'humanité et inaugure notre salut. La joie de l'Annonciation est la joie de l'espérance réalisée.</div>
+                    </div>
+                </div>
+
+                <div class="recit-card">
+                    <div class="recit-header">
+                        <div class="recit-reference">Luc 2, 8-14</div>
+                        <h3>La Nativité</h3>
+                    </div>
+                    <div class="recit-body">
+                        <div class="recit-verse">"Ne craignez pas, car voici que je vous annonce une bonne nouvelle, qui sera une grande joie pour tout le peuple : Aujourd'hui, dans la ville de David, vous est né un Sauveur qui est le Christ, le Seigneur."</div>
+                        <div class="recit-commentary">La nuit la plus joyeuse de l'histoire ! Dieu se fait petit enfant pour nous rejoindre. Les anges chantent, les bergers se réjouissent. Dans la simplicité d'une crèche, Dieu manifeste son amour immense pour nous.</div>
+                    </div>
+                </div>
+
+                <div class="recit-card">
+                    <div class="recit-header">
+                        <div class="recit-reference">Jean 2, 1-11</div>
+                        <h3>Les Noces de Cana</h3>
+                    </div>
+                    <div class="recit-body">
+                        <div class="recit-verse">"Tel fut le commencement des signes que Jésus accomplit. C'était à Cana de Galilée. Il manifesta sa gloire, et ses disciples crurent en lui."</div>
+                        <div class="recit-commentary">Le premier miracle de Jésus est un acte de pure générosité lors d'une fête de mariage ! Le Christ transforme l'eau en vin excellent, révélant ainsi qu'il vient apporter la joie et l'abondance de la vie divine.</div>
+                    </div>
+                </div>
+
+                <div class="recit-card">
+                    <div class="recit-header">
+                        <div class="recit-reference">Luc 15, 11-32</div>
+                        <h3>Le Fils Prodigue</h3>
+                    </div>
+                    <div class="recit-body">
+                        <div class="recit-verse">"Vite, apportez le plus beau vêtement pour l'habiller, mettez-lui une bague au doigt et des sandales aux pieds. Prenez le veau gras, tuez-le, mangeons et festoyons, car mon fils que voilà était mort, et il est revenu à la vie ; il était perdu, et il est retrouvé."</div>
+                        <div class="recit-commentary">La parabole de la miséricorde infinie du Père ! Quel que soit notre éloignement, Dieu nous attend avec joie et empressement. Le festin céleste est préparé pour chaque pécheur qui revient à la maison.</div>
+                    </div>
+                </div>
+
+                <div class="recit-card">
+                    <div class="recit-header">
+                        <div class="recit-reference">Jean 20, 11-18</div>
+                        <h3>Marie-Madeleine au Tombeau</h3>
+                    </div>
+                    <div class="recit-body">
+                        <div class="recit-verse">"Jésus lui dit : 'Marie !' S'étant retournée, elle lui dit en hébreu : 'Rabbouni !', c'est-à-dire : Maître. [...] Marie Madeleine s'en va donc annoncer aux disciples : 'J'ai vu le Seigneur !'"</div>
+                        <div class="recit-commentary">La joie incomparable de Pâques ! Des larmes de tristesse à l'explosion de joie, Marie-Madeleine est la première témoin de la Résurrection. Le Christ est vivant ! La mort est vaincue ! C'est le cœur même de notre foi.</div>
+                    </div>
+                </div>
+
+                <div class="recit-card">
+                    <div class="recit-header">
+                        <div class="recit-reference">Actes 2, 1-4</div>
+                        <h3>La Pentecôte</h3>
+                    </div>
+                    <div class="recit-body">
+                        <div class="recit-verse">"Alors leur apparurent des langues qu'on aurait dites de feu, qui se partageaient, et il s'en posa une sur chacun d'eux. Tous furent remplis d'Esprit Saint."</div>
+                        <div class="recit-commentary">L'Esprit Saint embrase les cœurs ! Les apôtres, auparavant craintifs, sont transformés en témoins joyeux et courageux. C'est la naissance de l'Église, cette communauté d'amour qui proclame avec joie la Bonne Nouvelle au monde entier.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sacrements">
+        <div class="container">
+            <div class="section-header centered">
+                <span class="section-eyebrow">Étapes de la Vie</span>
+                <h2 class="section-title">Les Sacrements</h2>
+                <p class="section-description">L'Église accompagne les fidèles à chaque étape de leur vie chrétienne par les sept sacrements institués par le Christ.</p>
+            </div>
+
+            <div class="sacrements-grid">
+                <div class="sacrement-card">
+                    <div class="sacrement-icon">💧</div>
+                    <h3>Baptême</h3>
+                    <p class="sacrement-intro">La porte des sacrements par laquelle les hommes sont délivrés de leurs péchés et deviennent enfants de Dieu.</p>
+                    
+                    <div class="sacrement-details">
+                        <div class="sacrement-detail">
+                            <h4>Baptême des petits enfants</h4>
+                            <p><strong>Prévoir l'inscription 3 mois avant.</strong> Préparation avec le prêtre et l'équipe.</p>
+                            <div class="sacrement-contact">
+                                <strong>Contact :</strong> Père Michel Thiaw – 07 87 10 39 21
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sacrement-card">
+                    <div class="sacrement-icon">🕊️</div>
+                    <h3>Confirmation</h3>
+                    <p class="sacrement-intro">Les baptisés reçoivent le don de l'Esprit Saint qui les fortifie.</p>
+                    
+                    <div class="sacrement-details">
+                        <div class="sacrement-detail">
+                            <div class="sacrement-contact">
+                                <strong>Contact :</strong> Colette Gevers – 04 90 57 80 87
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sacrement-card">
+                    <div class="sacrement-icon">💍</div>
+                    <h3>Mariage</h3>
+                    <p class="sacrement-intro">Alliance élevée à la dignité de sacrement par le Christ.</p>
+                    
+                    <div class="sacrement-details">
+                        <div class="sacrement-detail">
+                            <p><strong>Première rencontre un an avant.</strong></p>
+                            <div class="sacrement-contact">
+                                <strong>Contact :</strong> paroisse.elsa@free.fr
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sacrement-card">
+                    <div class="sacrement-icon">🙏</div>
+                    <h3>Réconciliation</h3>
+                    <p class="sacrement-intro">Sacrement du pardon et de la paix avec Dieu.</p>
+                </div>
+
+                <div class="sacrement-card">
+                    <div class="sacrement-icon">🕯️</div>
+                    <h3>Funérailles</h3>
+                    <p class="sacrement-intro">L'Église accompagne dans le deuil et célèbre l'espérance de la résurrection.</p>
+                </div>
+
+                <div class="sacrement-card">
+                    <div class="sacrement-icon">📖</div>
+                    <h3>Catéchèse</h3>
+                    <p class="sacrement-intro">Formation à la foi pour tous les âges.</p>
+                    <div class="sacrement-details">
+                        <div class="sacrement-detail">
+                            <div class="sacrement-contact">
+                                <strong>Enfants :</strong> Nathalie Tourette – 04 90 57 93 45<br>
+                                <strong>Aumônerie :</strong> Véronique Jusseau – 07 69 40 80 13
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOUVELLE SECTION: Équipe Paroissiale -->
+    <section id="equipe" class="team-section">
+        <div class="container">
+            <div class="section-header centered">
+                <span class="section-eyebrow">Notre Équipe</span>
+                <h2 class="section-title">Au Service de la Paroisse</h2>
+                <p class="section-description">Découvrez les personnes qui animent et accompagnent la vie de notre Unité Pastorale au quotidien.</p>
+            </div>
+
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="pere-michel.jpg" alt="Père Michel Thiaw">
+                    </div>
+                    <div class="team-info">
+                        <div class="team-role">Curé de la Paroisse</div>
+                        <h3 class="team-name">Père Michel Thiaw</h3>
+                        <p class="team-description">Le Père Michel Thiaw est le curé de notre Unité Pastorale ELSA. Il célèbre les sacrements, accompagne spirituellement les fidèles et coordonne la vie paroissiale dans nos quatre villages.</p>
+                        <div class="team-contact">
+                            <strong>Téléphone :</strong> <a href="tel:0787103921">07 87 10 39 21</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="valentin-hallez.png" alt="Valentin Hallez">
+                    </div>
+                    <div class="team-info">
+                        <div class="team-role">Créateur du Site</div>
+                        <h3 class="team-name">Valentin Hallez</h3>
+                        <p class="team-description">Valentin a conçu et développé ce site internet pour la paroisse ELSA, afin de faciliter l'accès à l'information et renforcer la communication au sein de notre communauté paroissiale.</p>
+                        <div class="team-contact">
+                            <strong>Site web :</strong> <a href="http://www.paroisse-elsa.fr/" target="_blank">paroisse-elsa.fr</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="annonces">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-eyebrow">Actualités</span>
+                <h2 class="section-title">Annonces Paroissiales</h2>
+            </div>
+
+            <div class="annonces-list">
+                <div class="annonce">
+                    <div class="annonce-content-wrapper">
+                        <h3>Célébration des Cendres – Entrée en Carême</h3>
+                        <div class="annonce-text">
+                            <p>Le Mercredi des Cendres marque l'entrée dans le temps du Carême.</p>
+                        </div>
+                        <div class="annonce-schedule">
+                            <div class="annonce-schedule-item">
+                                <strong>9h30</strong>
+                                <span>Sénas</span>
+                            </div>
+                            <div class="annonce-schedule-item">
+                                <strong>11h00</strong>
+                                <span>Aureille</span>
+                            </div>
+                            <div class="annonce-schedule-item">
+                                <strong>19h00</strong>
+                                <span>Eyguières</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="annonce-date-badge">18 Février 2026</div>
+                </div>
+
+                <div class="annonce">
+                    <div class="annonce-content-wrapper">
+                        <h3>Pèlerinage Notre-Dame de Beauregard</h3>
+                        <div class="annonce-text">
+                            <p>Pèlerinage mensuel pour prier pour les vocations.</p>
+                        </div>
+                    </div>
+                    <div class="annonce-date-badge">Mensuel</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Rejoignez notre Communauté</h2>
+                <p>Nos portes vous sont ouvertes.</p>
+                <div class="cta-actions">
+                    <a href="#contact" class="btn btn-white">Nous contacter</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="contact">
+        <div class="container">
+            <div class="section-header centered">
+                <span class="section-eyebrow">Informations</span>
+                <h2 class="section-title">Contact</h2>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h3>Secrétariat</h3>
+                    <div class="contact-item">
+                        <div class="contact-label">Téléphone</div>
+                        <div class="contact-value"><a href="tel:0490595061">04 90 59 50 61</a></div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-label">Email</div>
+                        <div class="contact-value"><a href="mailto:paroisse.elsa@free.fr">paroisse.elsa@free.fr</a></div>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <h3>Père Michel Thiaw</h3>
+                    <div class="contact-item">
+                        <div class="contact-label">Téléphone</div>
+                        <div class="contact-value"><a href="tel:0787103921">07 87 10 39 21</a></div>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <h3>Nous Rejoindre</h3>
+                    <div class="contact-item">
+                        <div class="contact-label">Site Web</div>
+                        <div class="contact-value"><a href="http://www.paroisse-elsa.fr/" target="_blank">paroisse-elsa.fr</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h4>Paroisse ELSA</h4>
+                    <p>Unité Pastorale regroupant Eyguières, Lamanon, Sénas et Aureille.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h5>Navigation</h5>
+                    <ul>
+                        <li><a href="#messes">Horaires</a></li>
+                        <li><a href="#chapelet">Chapelet</a></li>
+                        <li><a href="#recits">Récits</a></li>
+                        <li><a href="#equipe">Équipe</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h5>Ressources</h5>
+                    <ul>
+                        <li><a href="#sacrements">Sacrements</a></li>
+                        <li><a href="#annonces">Annonces</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h5>Contact</h5>
+                    <ul>
+                        <li><a href="tel:0490595061">04 90 59 50 61</a></li>
+                        <li><a href="mailto:paroisse.elsa@free.fr">Email</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-credits">
+                    © 2026 Paroisse ELSA · Site créé par <a href="#">Valentin Hallez</a>
+                </div>
+                <div class="footer-legal">
+                    <a href="http://www.paroisse-elsa.fr/mentions-legales/" target="_blank">Mentions légales</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const header = document.getElementById('header');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.messe-card, .sacrement-card, .recit-card, .annonce, .team-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
